@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IndigoHub - Premium Glassmorphic Social UI</title>
+    
+    <!-- Fonts aur Icons ke Links -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --brand: #4f46e5; /* Vibrant Indigo Accent */
+            --brand-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --bg-mesh: radial-gradient(at 0% 0%, #e0e7ff 0px, transparent 50%),
+                      radial-gradient(at 50% 0%, #f5f3ff 0px, transparent 50%),
+                      radial-gradient(at 100% 0%, #eff6ff 0px, transparent 50%);
+            --glass-surface: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+            --shadow-premium: 0 8px 32px 0 rgba(31, 38, 135, 0.04);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        
+        body { 
+            background-color: #f8fafc; 
+            background-image: var(--bg-mesh);
+            background-attachment: fixed;
+            color: var(--text-primary); 
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* 3-Column UI Grid Layout */
+        .app-container {
+            max-width: 1250px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr 340px;
+            gap: 24px;
+            padding: 30px 20px;
+        }
+
+        /* Glassmorphic Panel Style */
+        .glass-panel {
+            background: var(--glass-surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-premium);
+            padding: 24px;
+        }
+
+        /* ==================== LEFT SIDEBAR ==================== */
+        .sidebar-left {
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .brand-logo {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -1px;
+            padding-left: 10px;
+        }
+        
+        .brand-logo i {
+            background: var(--brand-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu { display: flex; flex-direction: column; gap: 6px; }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 20px;
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border-radius: 16px;
+            transition: 0.2s ease;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: rgba(79, 70, 229, 0.08);
+            color: var(--brand);
+        }
+
+        /* Premium Profile Card */
+        .profile-card { text-align: center; overflow: hidden; position: relative; padding: 0 !important; }
+        .profile-banner { height: 85px; background: var(--brand-gradient); opacity: 0.85; }
+        .avatar-outer { margin-top: -40px; position: relative; margin-bottom: 12px; }
+        
+        .avatar-premium {
+            width: 76px;
+            height: 76px;
+            background: #fff;
+            border-radius: 50%;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--brand);
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border: 3px solid #fff;
+        }
+        
+        .profile-info { padding: 0 20px 24px 20px; }
+        .profile-info h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+        .profile-info p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+        /* ==================== CENTER CORE FEED ==================== */
+        .feed-area { display: flex; flex-direction: column; gap: 24px; }
+
+        /* Composer Box */
+        .composer-card { display: flex; flex-direction: column; gap: 16px; }
+        .composer-row { display: flex; gap: 16px; }
+        
+        .composer-body { flex: 1; }
+        .composer-body textarea {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            resize: none;
+            outline: none;
+            padding-top: 6px;
+            min-height: 50px;
+        }
+        
+        .composer-body input {
+            width: 100%;
+            border: 1px solid rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.5);
+            padding: 10px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            outline: none;
+            margin-top: 10px;
+        }
+
+        .composer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            padding-top: 16px;
+        }
+
+        .btn-indigo {
+            background: var(--brand-gradient);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+            transition: 0.2s;
+        }
+        .btn-indigo:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35); }
+
+        /* Detailed Feed Cards */
+        .post-card { display: flex; flex-direction: column; gap: 14px; margin-bottom: 4px; }
+        .post-header { display: flex; justify-content: space-between; align-items: center; }
+        .post-user { display: flex; align-items: center; gap: 12px; }
+        .post-user h4 { font-size: 14px; font-weight: 700; }
+        .post-user span { font-size: 11px; color: var(--text-muted); display: block; }
+
+        .btn-pill {
+            background: rgba(255,255,255,0.8);
+            border: 1px solid var(--glass-border);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-pill:hover { background: var(--brand); color: white; }
+
+        .post-content { font-size: 15px; line-height: 1.6; color: var(--text-secondary); }
+        
+        /* IMAGE BOX FIX: Yeh setting image ko perfectly rounded aur responsive banati hai */
+        .post-media-frame {
+            width: 100%;
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+        }
+        .post-media-frame img {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-actions { display: flex; gap: 24px; padding-top: 4px; border-top: 1px solid rgba(0,0,0,0.03); pt: 12px; }
+        .action-btn { background: none; border: none; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 8px; }
+        .action-btn:hover { color: var(--brand); }
+
+        /* ==================== RIGHT SIDEBAR ==================== */
+        .sidebar-right {
+            position: sticky;
+            top: 30px;
+            height: fit-content;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .trend-title { font-size: 15px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.3px; }
+        .trend-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .trend-item:last-child { margin-bottom: 0; }
+
+        @media(max-width: 1024px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar-left, .sidebar-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- COLUMN 1: LEFT SIDEBAR -->
+        <aside class="sidebar-left">
+            <div class="brand-logo"><i class="fa-solid fa-wand-magic-sparkles"></i> IndigoHub</div>
+            
+            <nav class="glass-panel nav-menu">
+                <a href="#" class="nav-item active"><i class="fa-solid fa-compass"></i> Feed Stream</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-bolt"></i> Trending</a>
+                <a href="#" class="nav-item"><i class="fa-solid fa-user"></i> Profile</a>
+            </nav>
+
+            <div class="glass-panel profile-card">
+                <div class="profile-banner"></div>
+                <div class="avatar-outer"><div class="avatar-premium">R</div></div>
+                <div class="profile-info">
+                    <h3>Rohit Sharma</h3>
+                    <p>MERN Stack Developer | Building beautiful glassmorphic workspaces and fluid applications.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- COLUMN 2: LIVE STREAM CORE FEED -->
+        <main class="feed-area">
+            
+            <!-- Dynamic Post Composer -->
+            <div class="glass-panel composer-card">
+                <div class="composer-row">
+                    <div class="avatar-premium" style="width:40px; height:40px; font-size:14px; margin:0;">R</div>
+                    <div class="composer-body">
+                        <textarea id="post-text" placeholder="What's your latest tech breakthrough? Share here..."></textarea>
+                        <input type="text" id="post-img" placeholder="Paste an online image URL link here (Optional)...">
+                    </div>
+                </div>
+                <div class="composer-actions">
+                    <span style="font-size:12px; color:var(--text-muted); font-weight:500;"><i class="fa-regular fa-image"></i> HD Media Feed Enable</span>
+                    <button class="btn-indigo" onclick="createNewPost()">Publish Post</button>
+                </div>
+            </div>
+
+            <!-- Dynamic Post Container Base (Preloaded sample images embedded below) -->
+            <div id="dynamic-feed">
+                
+                <!-- Sample Post 1 with High Quality Code Image -->
+                <div class="glass-panel post-card" style="margin-bottom: 24px;">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="avatar-premium" style="width:42px; height:42px; font-size:15px; margin:0; background:#fee2e2;">A</div>
+                            <div>
+                                <h4>Aadi Foundation</h4>
+                                <span>Core Tech Network • Just now</span>
+                            </div>
+                        </div>
+                        <button class="btn-pill">Follow</button>
+                    </div>
+                    <div class="post-content">
+                        🚀 Check out our brand new light-mode responsive workspace layout dashboard. Optimized using CSS Grid and standard glassmorphism blur layers. Perfectly structured for real-world projects!
+                    </div>
+                    <!-- ASLI IMAGE CODE HERE -->
+                    <div class="post-media-frame">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Tech Workspace Code">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-regular fa-heart"></i> Like (42)</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment (8)</button>
+                    </div>
+                </div>
+
+                <!-- Sample Post 2 with Team Collaboration Image -->
+                <div class="glass-panel post-card">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="avatar-premium" style="width:42px; height:42px; font-size:15px; margin:0; background:#ecfdf5; color:#10b981;">I</div>
+                            <div>
+                                <h4>Indigo Design Team</h4>
+                                <span>UI/UX Showcase • 2 hours ago</span>
+                            </div>
+                        </div>
+                        <button class="btn-pill">Follow</button>
+                    </div>
+                    <div class="post-content">
+                        Collaborating on the next big update for full-stack data dashboards. Good design is clear, accessible, and brings immediate context at a single glance! 💻✨
+                    </div>
+                    <!-- ASLI IMAGE CODE HERE -->
+                    <div class="post-media-frame">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Team Working">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-regular fa-heart"></i> Like (118)</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment (24)</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- COLUMN 3: RIGHT TRENDS WIDGET -->
+        <aside class="sidebar-right">
+            <div class="glass-panel">
+                <h4 class="trend-title">Trending Tech Specs</h4>
+                <div class="trend-item">
+                    <div>
+                        <div style="font-size:13px; font-weight:700;">#GlassmorphicUX</div>
+                        <div style="font-size:11px; color:var(--text-muted);">14.2k tech updates</div>
+                    </div>
+                    <i class="fa-solid fa-arrow-trend-up" style="color:var(--brand); font-size:12px;"></i>
+                </div>
+                <div class="trend-item">
+                    <div>
+                        <div style="font-size:13px; font-weight:700;">#MERN_Stack</div>
+                        <div style="font-size:11px; color:var(--text-muted);">8.9k developers active</div>
+                    </div>
+                    <i class="fa-solid fa-arrow-trend-up" style="color:var(--brand); font-size:12px;"></i>
+                </div>
+            </div>
+
+            <div style="text-align:center; font-size:11px; color:var(--text-muted); font-weight:600;">
+                LIGHT MODE UI • FULLY COMPLETED
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Live Post Logic -->
+    <script>
+        function createNewPost() {
+            const textContent = document.getElementById('post-text').value.trim();
+            const imgUrl = document.getElementById('post-img').value.trim();
+            
+            if(!textContent) {
+                alert("Please write something first!");
+                return;
+            }
+
+            const feed = document.getElementById('dynamic-feed');
+            
+            // Default stock image link agar user link na daale toh
+            const finalImg = imgUrl ? imgUrl : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80";
+
+            const postHTML = `
+                <div class="glass-panel post-card" style="margin-bottom: 24px;">
+                    <div class="post-header">
+                        <div class="post-user">
+                            <div class="avatar-premium" style="width:42px; height:42px; font-size:15px; margin:0;">R</div>
+                            <div>
+                                <h4>Rohit Sharma</h4>
+                                <span>Creator Network • Just now</span>
+                            </div>
+                        </div>
+                        <span style="font-size:12px; color:var(--brand); font-weight:600;"><i class="fa-solid fa-circle-check"></i> Author</span>
+                    </div>
+                    <div class="post-content">${textContent}</div>
+                    <div class="post-media-frame">
+                        <img src="${finalImg}" alt="User Shared Media">
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn"><i class="fa-solid fa-heart" style="color:#ef4444;"></i> Like (1)</button>
+                        <button class="action-btn"><i class="fa-regular fa-comment"></i> Comment (0)</button>
+                    </div>
+                </div>
+            `;
+
+            // Naye post ko sabse upar inject karna
+            feed.insertAdjacentHTML('afterbegin', postHTML);
+            
+            // Input boxes clear karna
+            document.getElementById('post-text').value = '';
+            document.getElementById('post-img').value = '';
+        }
+    </script>
+</body>
+</html>
